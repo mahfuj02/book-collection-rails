@@ -10,12 +10,24 @@ Tag.destroy_all
 FileUtils.mkdir_p('lib/assets/data') unless Dir.exist?('lib/assets/data')
 
 # DATA SOURCE 1: Open Library API
-puts "Importing books from Open Library API..."
-["fantasy", "science fiction", "mystery"].each do |genre|
+# db/seeds.rb
+
+# Import a wider variety of books (40+ books)
+popular_genres = [
+  "fantasy", "science fiction", "mystery", "thriller", 
+  "romance", "historical fiction", "biography", 
+  "non-fiction", "classic", "children"
+]
+
+puts "Importing books from Open Library API (Data Source 1)..."
+total_imported = 0
+popular_genres.each do |genre|
   puts "  Searching for '#{genre}'..."
-  OpenLibraryService.import_books(genre, 3)
+  count = OpenLibraryService.import_books(genre, 5) # Import 5 books per genre
+  total_imported += count
 end
 
+puts "Total books imported from Open Library API: #{total_imported}"
 # DATA SOURCE 2: JSON File for Authors
 puts "Creating JSON author data file..."
 json_file_path = 'lib/assets/data/authors.json'
