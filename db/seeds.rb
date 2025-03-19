@@ -85,8 +85,9 @@ puts "Importing reviews from CSV file..."
 CsvImporter.import_reviews(csv_file_path)
 
 # DATA SOURCE 4: Faker
+# In seeds.rb, increase the number of faker-generated records
 puts "Generating data with Faker..."
-FakerGenerator.generate_data(5)
+FakerGenerator.generate_data(20) # Increased from 5 to 20
 
 puts "Database seeded with:"
 puts "  #{Book.count} books"
