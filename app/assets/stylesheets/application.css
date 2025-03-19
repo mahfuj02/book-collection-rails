@@ -23,3 +23,38 @@
     transform: translateY(-5px);
     box-shadow: 0 10px 20px rgba(0,0,0,0.1);
   }
+
+
+  /* app/assets/stylesheets/application.css */
+@media (max-width: 576px) {
+    .card-title {
+      font-size: 1rem;
+    }
+    
+    .card-subtitle {
+      font-size: 0.875rem;
+    }
+    
+    h1 {
+      font-size: 1.75rem;
+    }
+    
+    h2 {
+      font-size: 1.5rem;
+    }
+    
+    .container {
+      padding-left: 10px;
+      padding-right: 10px;
+    }
+    
+    .col-md-3 {
+      padding-left: 5px;
+      padding-right: 5px;
+    }
+    
+    .row {
+      margin-left: -5px;
+      margin-right: -5px;
+    }
+  }
