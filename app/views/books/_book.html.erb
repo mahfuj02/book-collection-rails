@@ -1,0 +1,44 @@
+<!-- app/views/books/_book.html.erb (create this partial) -->
+<div class="card h-100">
+  <% if book.cover_image_url.present? %>
+    <%= image_tag book.cover_image_url, class: "card-img-top", style: "height: 200px; object-fit: cover;" %>
+  <% else %>
+    <div class="bg-light text-center py-5">
+      <span class="fs-1">📚</span>
+    </div>
+  <% end %>
+  <div class="card-body">
+    <h5 class="card-title"><%= link_to book.title, book_path(book) %></h5>
+    <h6 class="card-subtitle mb-2 text-muted"><%= link_to book.author.name, author_path(book.author) %></h6>
+    
+    <!-- Add this rating display -->
+    <div class="mb-2">
+      <% if book.average_rating > 0 %>
+        <small class="text-muted">Rating: <%= book.average_rating %>/5</small>
+        <div>
+          <% book.average_rating.floor.times do %>
+            <i class="bi bi-star-fill text-warning"></i>
+          <% end %>
+          <% if book.average_rating % 1 >= 0.5 %>
+            <i class="bi bi-star-half text-warning"></i>
+            <% (4 - book.average_rating.floor).times do %>
+              <i class="bi bi-star text-warning"></i>
+            <% end %>
+          <% else %>
+            <% (5 - book.average_rating.floor).times do %>
+              <i class="bi bi-star text-warning"></i>
+            <% end %>
+          <% end %>
+        </div>
+      <% else %>
+        <small class="text-muted">No ratings yet</small>
+      <% end %>
+    </div>
+    
+    <p class="card-text small">
+      <% book.genres.first(3).each do |genre| %>
+        <span class="badge bg-secondary me-1"><%= genre.name %></span>
+      <% end %>
+    </p>
+  </div>
+</div>
