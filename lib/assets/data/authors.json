@@ -1,17 +1,62 @@
 [
-    {
-      "name": "J.K. Rowling",
-      "biography": "British author best known for creating the Harry Potter fantasy series.",
-      "birth_date": "1965-07-31"
-    },
-    {
-      "name": "Stephen King",
-      "biography": "American author of horror, supernatural fiction, suspense, and fantasy novels.",
-      "birth_date": "1947-09-21"
-    },
-    {
-      "name": "Agatha Christie",
-      "biography": "English writer known for her 66 detective novels and 14 short story collections.",
-      "birth_date": "1890-09-15"
-    }
-  ]
+  {
+    "name": "J.R.R. Tolkien",
+    "biography": "John Ronald Reuel Tolkien was an English writer, poet, philologist, and academic. He was the author of the high fantasy works The Hobbit and The Lord of the Rings.",
+    "birth_date": "1892-01-03"
+  },
+  {
+    "name": "Agatha Christie",
+    "biography": "Dame Agatha Mary Clarissa Christie was an English writer known for her 66 detective novels and 14 short story collections, particularly those featuring detectives Hercule Poirot and Miss Marple.",
+    "birth_date": "1890-09-15"
+  },
+  {
+    "name": "Virginia Woolf",
+    "biography": "Adeline Virginia Woolf was an English writer, considered one of the most important modernist 20th-century authors and a pioneer in the use of stream of consciousness as a narrative device.",
+    "birth_date": "1882-01-25"
+  },
+  {
+    "name": "Ernest Hemingway",
+    "biography": "Ernest Miller Hemingway was an American novelist, short-story writer, and journalist. His economical and understated style—which he termed the iceberg theory—had a strong influence on 20th-century fiction.",
+    "birth_date": "1899-07-21"
+  },
+  {
+    "name": "Jane Austen",
+    "biography": "Jane Austen was an English novelist known primarily for her six major novels, which interpret, critique and comment upon the British landed gentry at the end of the 18th century.",
+    "birth_date": "1775-12-16"
+  },
+  {
+    "name": "Gabriel García Márquez",
+    "biography": "Gabriel José de la Concordia García Márquez was a Colombian novelist, short-story writer, screenwriter, and journalist, known affectionately as Gabo or Gabito throughout Latin America.",
+    "birth_date": "1927-03-06"
+  },
+  {
+    "name": "Toni Morrison",
+    "biography": "Toni Morrison was an American novelist, essayist, book editor, and college professor. Her first novel, The Bluest Eye, was published in 1970. In 1993, she was awarded the Nobel Prize in Literature.",
+    "birth_date": "1931-02-18"
+  },
+  {
+    "name": "George Orwell",
+    "biography": "Eric Arthur Blair, known by his pen name George Orwell, was an English novelist, essayist, journalist and critic. His work is characterized by lucid prose, social criticism, opposition to totalitarianism, and support of democratic socialism.",
+    "birth_date": "1903-06-25"
+  },
+  {
+    "name": "Leo Tolstoy",
+    "biography": "Count Lev Nikolayevich Tolstoy, usually referred to in English as Leo Tolstoy, was a Russian writer who is regarded as one of the greatest authors of all time.",
+    "birth_date": "1828-09-09"
+  },
+  {
+    "name": "Haruki Murakami",
+    "biography": "Haruki Murakami is a Japanese writer. His novels, essays, and short stories have been bestsellers in Japan and internationally, with his work translated into 50 languages and has sold millions of copies.",
+    "birth_date": "1949-01-12"
+  },
+  {
+    "name": "Maya Angelou",
+    "biography": "Maya Angelou was an American poet, memoirist, and civil rights activist. She published seven autobiographies, three books of essays, several books of poetry, and is credited with a list of plays, movies, and television shows.",
+    "birth_date": "1928-04-04"
+  },
+  {
+    "name": "F. Scott Fitzgerald",
+    "biography": "Francis Scott Key Fitzgerald was an American novelist, essayist, and short story writer, whose works illustrate the Jazz Age. While he achieved limited success in his lifetime, he is now widely regarded as one of the greatest American writers of the 20th century.",
+    "birth_date": "1896-09-24"
+  }
+]
