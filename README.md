@@ -1,24 +1,51 @@
-# README
+# Book Collection
 
-This README would normally document whatever steps are necessary to get the
-application up and running.
+A Ruby on Rails application for managing and exploring a collection of books from multiple data sources.
 
-Things you may want to cover:
+## Features
 
-* Ruby version
+- Browse books, authors, and genres
+- View detailed information about books including reviews
+- Search across all content
+- Responsive design for mobile and desktop
 
-* System dependencies
+## Data Sources
 
-* Configuration
+This application uses data from four different sources:
+1. **Open Library API** - Fetches book information
+2. **JSON File** - Imports author biographical data
+3. **CSV File** - Imports review data
+4. **Faker Gem** - Generates additional sample data
 
-* Database creation
+## Models
 
-* Database initialization
+- **Book** - Core book information
+- **Author** - Author details and biography
+- **Genre** - Book categories
+- **Tag** - Additional book classification
+- **Review** - User reviews and ratings
 
-* How to run the test suite
+## Technologies Used
 
-* Services (job queues, cache servers, search engines, etc.)
+- Ruby on Rails
+- SQLite database
+- Bootstrap for responsive UI
+- Will Paginate for pagination
+- HTTParty for API integration
 
-* Deployment instructions
+## Getting Started
 
-* ...
+1. Clone the repository
+2. Run `bundle install`
+3. Run `rails db:migrate`
+4. Run `rails db:seed` to populate the database
+5. Start the server with `rails server`
+6. Visit `http://localhost:3000` in your browser
+
+## Screenshots
+
+[Add screenshots here]
+
+## License
+
+This project is open source and available under the [MIT License](LICENSE).
