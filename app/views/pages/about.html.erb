@@ -12,19 +12,23 @@
     </div>
   </div>
   
-  <h2 class="mb-3">Data Sources</h2>
+  <h2 class="mb-3">Data Sources Description</h2>
+  <p class="lead mb-4">This application integrates data from four different sources:</p>
   
   <div class="row mb-4">
     <div class="col-md-6 mb-3">
       <div class="card h-100">
         <div class="card-header bg-primary text-white">
-          <h3 class="h5 mb-0">Open Library API</h3>
+          <h3 class="h5 mb-0">1. Open Library API</h3>
         </div>
         <div class="card-body">
           <p>
-            This application uses the Open Library API to import book data. The Open Library API
-            provides comprehensive information about books, including titles, authors, publication dates,
-            and cover images.
+            <strong>Data Structure:</strong> The Open Library API provides JSON data about books including:
+            titles, authors, publication years, ISBNs, cover images, and subjects (which we use as genres).
+          </p>
+          <p>
+            <strong>Database Tables:</strong> This data populates the Books table, creates Author records,
+            and adds entries to the Genres table. Many-to-many relationships are created between Books and Genres.
           </p>
           <p class="mb-0">
             <a href="https://openlibrary.org/developers/api" target="_blank">Learn more about Open Library API</a>
@@ -36,12 +40,19 @@
     <div class="col-md-6 mb-3">
       <div class="card h-100">
         <div class="card-header bg-primary text-white">
-          <h3 class="h5 mb-0">JSON Author Data</h3>
+          <h3 class="h5 mb-0">2. JSON Author Data</h3>
         </div>
         <div class="card-body">
           <p>
-            We've imported author biographical information from a curated JSON dataset. This dataset includes
-            author names, biographies, and birth dates.
+            <strong>Data Structure:</strong> JSON file containing author information: names, biographies, and birth dates.
+          </p>
+          <p>
+            <strong>Database Tables:</strong> This data primarily populates the Authors table, with associated
+            books being created for each author to demonstrate relationships.
+          </p>
+          <p>
+            <strong>Integration:</strong> Authors imported from this source are connected to books,
+            demonstrating the one-to-many relationship between authors and books.
           </p>
         </div>
       </div>
@@ -50,12 +61,19 @@
     <div class="col-md-6 mb-3">
       <div class="card h-100">
         <div class="card-header bg-primary text-white">
-          <h3 class="h5 mb-0">CSV Review Data</h3>
+          <h3 class="h5 mb-0">3. CSV Review Data</h3>
         </div>
         <div class="card-body">
           <p>
-            Book reviews have been imported from a CSV file containing user ratings and comments.
-            This allows us to showcase the review functionality with realistic data.
+            <strong>Data Structure:</strong> CSV file containing columns for book_title, rating, user_name, and comment.
+          </p>
+          <p>
+            <strong>Database Tables:</strong> This data populates the Reviews table, with each review
+            being associated with a book through a foreign key relationship.
+          </p>
+          <p>
+            <strong>Integration:</strong> The reviews are matched to books based on title, demonstrating
+            the one-to-many relationship between books and reviews.
           </p>
         </div>
       </div>
@@ -64,36 +82,45 @@
     <div class="col-md-6 mb-3">
       <div class="card h-100">
         <div class="card-header bg-primary text-white">
-          <h3 class="h5 mb-0">Faker Generated Data</h3>
+          <h3 class="h5 mb-0">4. Faker Generated Data</h3>
         </div>
         <div class="card-body">
           <p>
-            Some of the data in this application is generated using the Faker gem. This includes
-            supplementary books, authors, and reviews to provide a rich user experience.
+            <strong>Data Structure:</strong> Programmatically generated data for all models using the Faker gem.
           </p>
-          <p class="mb-0">
-            <a href="https://github.com/faker-ruby/faker" target="_blank">Learn more about Faker</a>
+          <p>
+            <strong>Database Tables:</strong> Populates Authors, Books, Reviews, Genres, and Tags tables
+            with realistic-looking sample data, creating all necessary relationships.
+          </p>
+          <p>
+            <strong>Integration:</strong> The Faker data creates complex relationships including:
+            one-to-many (authors to books, books to reviews) and many-to-many (books to genres, books to tags).
           </p>
         </div>
       </div>
     </div>
   </div>
   
+  <h2 class="mb-3">Database Structure</h2>
   <div class="card mb-4">
     <div class="card-body">
-      <h2>Database Structure</h2>
-      <p>This application uses the following data models:</p>
+      <p>This application uses the following data model:</p>
       <ul>
-        <li><strong>Book</strong> - Stores information about books</li>
-        <li><strong>Author</strong> - Contains author information</li>
-        <li><strong>Genre</strong> - Categorizes books by genre</li>
+        <li><strong>Book</strong> - Stores information about books including title, description, publication date, ISBN, and cover image URL</li>
+        <li><strong>Author</strong> - Contains author information including name, biography, and birth date</li>
+        <li><strong>Genre</strong> - Categorizes books by genre with name and description fields</li>
         <li><strong>Tag</strong> - Provides additional classification for books</li>
-        <li><strong>Review</strong> - Stores user reviews and ratings</li>
+        <li><strong>Review</strong> - Stores user reviews with rating, comment, and username</li>
       </ul>
       <p>
-        The database includes both one-to-many associations (Author to Books, Book to Reviews) and
-        many-to-many associations (Books to Genres, Books to Tags).
+        <strong>Key Relationships:</strong>
       </p>
+      <ul>
+        <li>One-to-many: Author to Books (an author has many books)</li> 
+        <li>One-to-many: Book to Reviews (a book has many reviews)</li>
+        <li>Many-to-many: Books to Genres (a book can have many genres, a genre can have many books)</li>
+        <li>Many-to-many: Books to Tags (a book can have many tags, a tag can have many books)</li>
+      </ul>
     </div>
   </div>
 </div>
