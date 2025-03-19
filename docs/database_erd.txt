@@ -1,0 +1,47 @@
+# ERD Diagram for Book Collection App
+
+Table Author {
+  id int [pk]
+  name string
+  biography text
+  birth_date date
+}
+
+Table Book {
+  id int [pk]
+  title string
+  description text
+  published_date date
+  isbn string
+  cover_image_url string
+  author_id int [ref: > Author.id]
+}
+
+Table Genre {
+  id int [pk]
+  name string
+  description text
+}
+
+Table Tag {
+  id int [pk]
+  name string
+}
+
+Table Review {
+  id int [pk]
+  rating int
+  comment text
+  user_name string
+  book_id int [ref: > Book.id]
+}
+
+Table books_genres {
+  book_id int [ref: > Book.id]
+  genre_id int [ref: > Genre.id]
+}
+
+Table books_tags {
+  book_id int [ref: > Book.id]
+  tag_id int [ref: > Tag.id]
+}
