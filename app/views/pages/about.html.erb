@@ -1,2 +1,99 @@
-<h1>Pages#about</h1>
-<p>Find me in app/views/pages/about.html.erb</p>
+<!-- app/views/pages/about.html.erb -->
+<div class="container">
+  <h1 class="mb-4">About This Project</h1>
+  
+  <div class="card mb-4">
+    <div class="card-body">
+      <h2>Project Overview</h2>
+      <p>
+        This Book Collection application was developed as part of the Rails Intro Project. 
+        It allows users to browse, search, and review books from various genres.
+      </p>
+    </div>
+  </div>
+  
+  <h2 class="mb-3">Data Sources</h2>
+  
+  <div class="row mb-4">
+    <div class="col-md-6 mb-3">
+      <div class="card h-100">
+        <div class="card-header bg-primary text-white">
+          <h3 class="h5 mb-0">Open Library API</h3>
+        </div>
+        <div class="card-body">
+          <p>
+            This application uses the Open Library API to import book data. The Open Library API
+            provides comprehensive information about books, including titles, authors, publication dates,
+            and cover images.
+          </p>
+          <p class="mb-0">
+            <a href="https://openlibrary.org/developers/api" target="_blank">Learn more about Open Library API</a>
+          </p>
+        </div>
+      </div>
+    </div>
+    
+    <div class="col-md-6 mb-3">
+      <div class="card h-100">
+        <div class="card-header bg-primary text-white">
+          <h3 class="h5 mb-0">JSON Author Data</h3>
+        </div>
+        <div class="card-body">
+          <p>
+            We've imported author biographical information from a curated JSON dataset. This dataset includes
+            author names, biographies, and birth dates.
+          </p>
+        </div>
+      </div>
+    </div>
+    
+    <div class="col-md-6 mb-3">
+      <div class="card h-100">
+        <div class="card-header bg-primary text-white">
+          <h3 class="h5 mb-0">CSV Review Data</h3>
+        </div>
+        <div class="card-body">
+          <p>
+            Book reviews have been imported from a CSV file containing user ratings and comments.
+            This allows us to showcase the review functionality with realistic data.
+          </p>
+        </div>
+      </div>
+    </div>
+    
+    <div class="col-md-6 mb-3">
+      <div class="card h-100">
+        <div class="card-header bg-primary text-white">
+          <h3 class="h5 mb-0">Faker Generated Data</h3>
+        </div>
+        <div class="card-body">
+          <p>
+            Some of the data in this application is generated using the Faker gem. This includes
+            supplementary books, authors, and reviews to provide a rich user experience.
+          </p>
+          <p class="mb-0">
+            <a href="https://github.com/faker-ruby/faker" target="_blank">Learn more about Faker</a>
+          </p>
+        </div>
+      </div>
+    </div>
+  </div>
+  
+  <div class="card mb-4">
+    <div class="card-body">
+      <h2>Database Structure</h2>
+      <p>This application uses the following data models:</p>
+      <ul>
+        <li><strong>Book</strong> - Stores information about books</li>
+        <li><strong>Author</strong> - Contains author information</li>
+        <li><strong>Genre</strong> - Categorizes books by genre</li>
+        <li><strong>Tag</strong> - Provides additional classification for books</li>
+        <li><strong>Review</strong> - Stores user reviews and ratings</li>
+      </ul>
+      <p>
+        The database includes both one-to-many associations (Author to Books, Book to Reviews) and
+        many-to-many associations (Books to Genres, Books to Tags).
+      </p>
+    </div>
+  </div>
+</div>

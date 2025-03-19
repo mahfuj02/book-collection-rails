@@ -1,2 +1,100 @@
-<h1>Books#show</h1>
-<p>Find me in app/views/books/show.html.erb</p>
+<!-- app/views/books/show.html.erb -->
+<div class="row">
+  <div class="col-md-4">
+    <% if @book.cover_image_url.present? %>
+      <%= image_tag @book.cover_image_url, class: "img-fluid rounded" %>
+    <% else %>
+      <div class="bg-light text-center py-5 rounded">
+        <i class="bi bi-book" style="font-size: 6rem;"></i>
+      </div>
+    <% end %>
+  </div>
+  
+  <div class="col-md-8">
+    <h1><%= @book.title %></h1>
+    <h4>by <%= link_to @book.author.name, author_path(@book.author) %></h4>
+    
+    <div class="mb-3">
+      <% @book.genres.each do |genre| %>
+        <%= link_to genre.name, genre_path(genre), class: "badge bg-secondary text-decoration-none me-1" %>
+      <% end %>
+    </div>
+    
+    <% if @book.published_date.present? %>
+      <p><strong>Published:</strong> <%= @book.published_date.to_s %></p>
+    <% end %>
+    
+    <% if @book.isbn.present? %>
+      <p><strong>ISBN:</strong> <%= @book.isbn %></p>
+    <% end %>
+    
+    <div class="mt-4">
+      <h5>Description</h5>
+      <p><%= @book.description %></p>
+    </div>
+  </div>
+</div>
+
+<div class="row mt-5">
+  <div class="col-md-8">
+    <h3>Reviews (<%= @book.reviews.count %>)</h3>
+    
+    <% if @book.reviews.any? %>
+      <% @book.reviews.each do |review| %>
+        <div class="card mb-3">
+          <div class="card-body">
+            <div class="d-flex justify-content-between">
+              <h5 class="card-title"><%= review.user_name %></h5>
+              <div>
+                <% review.rating.times do %>
+                  <i class="bi bi-star-fill text-warning"></i>
+                <% end %>
+                <% (5 - review.rating).times do %>
+                  <i class="bi bi-star text-warning"></i>
+                <% end %>
+              </div>
+            </div>
+            <p class="card-text"><%= review.comment %></p>
+          </div>
+        </div>
+      <% end %>
+    <% else %>
+      <p>No reviews yet. Be the first to review this book!</p>
+    <% end %>
+    
+    <div class="card mt-4">
+      <div class="card-header">Add a Review</div>
+      <div class="card-body">
+        <%= form_with(model: [@book, @review], local: true) do |f| %>
+          <div class="mb-3">
+            <%= f.label :user_name, "Your Name", class: "form-label" %>
+            <%= f.text_field :user_name, class: "form-control" %>
+          </div>
+          
+          <div class="mb-3">
+            <%= f.label :rating, class: "form-label" %>
+            <%= f.select :rating, (1..5).map { |n| [pluralize(n, "star"), n] }, {}, class: "form-select" %>
+          </div>
+          
+          <div class="mb-3">
+            <%= f.label :comment, class: "form-label" %>
+            <%= f.text_area :comment, class: "form-control", rows: 3 %>
+          </div>
+          
+          <%= f.submit "Submit Review", class: "btn btn-primary" %>
+        <% end %>
+      </div>
+    </div>
+  </div>
+  
+  <div class="col-md-4">
+    <% if @related_books.any? %>
+      <h3>More by this author</h3>
+      <div class="list-group">
+        <% @related_books.each do |book| %>
+          <%= link_to book.title, book_path(book), class: "list-group-item list-group-item-action" %>
+        <% end %>
+      </div>
+    <% end %>
+  </div>
+</div>

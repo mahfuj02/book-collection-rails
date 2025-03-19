@@ -1,2 +1,30 @@
-<h1>Genres#show</h1>
-<p>Find me in app/views/genres/show.html.erb</p>
+<!-- app/views/genres/show.html.erb -->
+<h1>Genre: <%= @genre.name %></h1>
+
+<% if @genre.description.present? %>
+  <p class="lead mb-4"><%= @genre.description %></p>
+<% end %>
+
+<div class="row mt-4">
+  <% @books.each do |book| %>
+    <div class="col-md-3 mb-4">
+      <div class="card h-100">
+        <% if book.cover_image_url.present? %>
+          <%= image_tag book.cover_image_url, class: "card-img-top", style: "height: 200px; object-fit: cover;" %>
+        <% else %>
+          <div class="bg-light text-center py-5">
+            <i class="bi bi-book" style="font-size: 4rem;"></i>
+          </div>
+        <% end %>
+        <div class="card-body">
+          <h5 class="card-title"><%= link_to book.title, book_path(book) %></h5>
+          <h6 class="card-subtitle mb-2 text-muted"><%= link_to book.author.name, author_path(book.author) %></h6>
+        </div>
+      </div>
+    </div>
+  <% end %>
+</div>
+
+<div class="d-flex justify-content-center mt-4">
+  <%= will_paginate @books, class: "pagination" %>
+</div>

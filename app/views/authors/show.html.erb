@@ -1,2 +1,43 @@
-<h1>Authors#show</h1>
-<p>Find me in app/views/authors/show.html.erb</p>
+<!-- app/views/authors/show.html.erb -->
+<h1><%= @author.name %></h1>
+
+<% if @author.birth_date.present? %>
+  <p><strong>Born:</strong> <%= @author.birth_date.to_s %></p>
+<% end %>
+
+<% if @author.biography.present? %>
+  <div class="mt-3 mb-5">
+    <h4>Biography</h4>
+    <p><%= @author.biography %></p>
+  </div>
+<% end %>
+
+<h3>Books by <%= @author.name %></h3>
+
+<div class="row mt-4">
+  <% @books.each do |book| %>
+    <div class="col-md-3 mb-4">
+      <div class="card h-100">
+        <% if book.cover_image_url.present? %>
+          <%= image_tag book.cover_image_url, class: "card-img-top", style: "height: 200px; object-fit: cover;" %>
+        <% else %>
+          <div class="bg-light text-center py-5">
+            <i class="bi bi-book" style="font-size: 4rem;"></i>
+          </div>
+        <% end %>
+        <div class="card-body">
+          <h5 class="card-title"><%= link_to book.title, book_path(book) %></h5>
+          <p class="card-text small">
+            <% book.genres.first(3).each do |genre| %>
+              <span class="badge bg-secondary me-1"><%= genre.name %></span>
+            <% end %>
+          </p>
+        </div>
+      </div>
+    </div>
+  <% end %>
+</div>
+
+<div class="d-flex justify-content-center mt-4">
+  <%= will_paginate @books, class: "pagination" %>
+</div>

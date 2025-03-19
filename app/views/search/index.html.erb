@@ -1,2 +1,94 @@
-<h1>Search#index</h1>
-<p>Find me in app/views/search/index.html.erb</p>
+<!-- app/views/search/index.html.erb -->
+<h1>Search Results for "<%= @query %>"</h1>
+
+<ul class="nav nav-tabs mb-4" id="searchTabs" role="tablist">
+  <li class="nav-item" role="presentation">
+    <button class="nav-link active" id="books-tab" data-bs-toggle="tab" data-bs-target="#books-tab-pane" type="button" role="tab">
+      Books (<%= @books.count %>)
+    </button>
+  </li>
+  <li class="nav-item" role="presentation">
+    <button class="nav-link" id="authors-tab" data-bs-toggle="tab" data-bs-target="#authors-tab-pane" type="button" role="tab">
+      Authors (<%= @authors.count %>)
+    </button>
+  </li>
+  <li class="nav-item" role="presentation">
+    <button class="nav-link" id="genres-tab" data-bs-toggle="tab" data-bs-target="#genres-tab-pane" type="button" role="tab">
+      Genres (<%= @genres.count %>)
+    </button>
+  </li>
+</ul>
+
+<div class="tab-content" id="searchTabsContent">
+  <div class="tab-pane fade show active" id="books-tab-pane" role="tabpanel" tabindex="0">
+    <% if @books.any? %>
+      <div class="row">
+        <% @books.each do |book| %>
+          <div class="col-md-3 mb-4">
+            <div class="card h-100">
+              <% if book.cover_image_url.present? %>
+                <%= image_tag book.cover_image_url, class: "card-img-top", style: "height: 200px; object-fit: cover;" %>
+              <% else %>
+                <div class="bg-light text-center py-5">
+                  <i class="bi bi-book" style="font-size: 4rem;"></i>
+                </div>
+              <% end %>
+              <div class="card-body">
+                <h5 class="card-title"><%= link_to book.title, book_path(book) %></h5>
+                <h6 class="card-subtitle mb-2 text-muted"><%= link_to book.author.name, author_path(book.author) %></h6>
+                <p class="card-text small">
+                  <% book.genres.first(3).each do |genre| %>
+                    <span class="badge bg-secondary me-1"><%= genre.name %></span>
+                  <% end %>
+                </p>
+              </div>
+            </div>
+          </div>
+        <% end %>
+      </div>
+      <div class="d-flex justify-content-center mt-4">
+        <%= will_paginate @books, class: "pagination" %>
+      </div>
+    <% else %>
+      <p>No books found matching "<%= @query %>"</p>
+    <% end %>
+  </div>
+  
+  <div class="tab-pane fade" id="authors-tab-pane" role="tabpanel" tabindex="0">
+    <% if @authors.any? %>
+      <div class="row">
+        <% @authors.each do |author| %>
+          <div class="col-md-4 mb-4">
+            <div class="card">
+              <div class="card-body">
+                <h5 class="card-title"><%= link_to author.name, author_path(author) %></h5>
+                <p class="card-text text-muted"><%= pluralize(author.books.count, 'book') %> in collection</p>
+              </div>
+            </div>
+          </div>
+        <% end %>
+      </div>
+    <% else %>
+      <p>No authors found matching "<%= @query %>"</p>
+    <% end %>
+  </div>
+  
+  <div class="tab-pane fade" id="genres-tab-pane" role="tabpanel" tabindex="0">
+    <% if @genres.any? %>
+      <div class="row">
+        <% @genres.each do |genre| %>
+          <div class="col-md-3 mb-4">
+            <div class="card">
+              <div class="card-body">
+                <h5 class="card-title"><%= link_to genre.name, genre_path(genre) %></h5>
+                <p class="card-text text-muted"><%= pluralize(genre.books.count, 'book') %></p>
+              </div>
+            </div>
+          </div>
+        <% end %>
+      </div>
+    <% else %>
+      <p>No genres found matching "<%= @query %>"</p>
+    <% end %>
+  </div>
+</div>
