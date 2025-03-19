@@ -58,3 +58,7 @@
       margin-right: -5px;
     }
   }
+  /* In your CSS file */
+.pagination a {
+  margin: 0 5px;
+}
