@@ -1,6 +1,6 @@
 source "https://rubygems.org"
 # Gemfile
-gem 'bootstrap', '~> 5.2.0'
+gem 'bootstrap', '~> 5.3.5'
 gem 'jquery-rails'
 gem 'kaminari'    # For pagination
 gem 'faker'       # For generating sample data
